@@ -113,6 +113,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <button data-go="daily"><i>5</i>เหตุผลให้เข้าทุกวัน</button>
     <button data-go="locker"><i>6</i>Locker Room</button>
   </div></div>
+  <div><div class="lb">หน้าอื่น ๆ</div><div class="jump">
+    <button data-vw="map"><i>→</i>แผนที่ + ปาร์ตี้ + ยึดสนาม</button>
+    <button data-vw="community"><i>→</i>คอมมูนิตี้ + อันดับ</button>
+    <button data-vw="locker"><i>→</i>Locker Room</button>
+    <button data-vw="me"><i>→</i>โปรไฟล์ของฉัน</button>
+  </div></div>
   <button class="tg" id="pop">ป๊อปอัพเช็คอินรายวัน<b style="background:#EF6925;color:#fff">เปิด</b></button>
   <button class="tg" id="notes" aria-pressed="false">โน้ตนำเสนอ<b>ปิด</b></button>
   <p class="tip">เปิดบนมือถือจะเห็นหน้าเว็บเต็มจอเลย ไม่มีกรอบ · ข้อมูลและตัวเลขเป็นตัวอย่าง</p>
@@ -127,6 +133,7 @@ addEventListener('resize',fit);fit();
 const st=document.querySelector('.stage');const pin=()=>{if(st.scrollTop||st.scrollLeft){st.scrollTop=0;st.scrollLeft=0}if(scrollY)scrollTo(0,0)};st.addEventListener('scroll',pin);addEventListener('scroll',pin);
 document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));body.classList.toggle('desk',b.dataset.v==='desk');fit()}));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>send({hl:'go',id:b.dataset.go})));
+document.querySelectorAll('[data-vw]').forEach(b=>b.addEventListener('click',()=>send({hl:'view',v:b.dataset.vw})));
 document.getElementById('pop').addEventListener('click',()=>send({hl:'checkin'}));
 const n=document.getElementById('notes');n.addEventListener('click',()=>{const on=n.getAttribute('aria-pressed')!=='true';n.setAttribute('aria-pressed',on);n.querySelector('b').textContent=on?'เปิด':'ปิด';send({hl:'notes',on})});
 addEventListener('message',e=>{if(e.data&&e.data.hl==='notes-state'){n.setAttribute('aria-pressed',e.data.on);n.querySelector('b').textContent=e.data.on?'เปิด':'ปิด'}});
