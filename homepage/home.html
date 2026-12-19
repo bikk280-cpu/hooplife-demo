@@ -1046,19 +1046,17 @@ function openProfile(reason){
   <div class="field"><span class="lb">สไตล์การเล่น</span>${opts(STY,st.style,'style')}</div>
   <div class="field"><span class="lb">สนามประจำ</span>${opts(CT,st.court,'court')}</div>
   <button class="btn btn-p" id="mk">สร้างการ์ด ${ic('arrow','s')}</button>
-  <p class="s" style="text-align:center;margin-top:10px;font-size:12.5px">สมัครด้วย LINE / Google ได้ในขั้นถัดไป</p>`);
+  <p class="s" style="text-align:center;margin-top:10px;font-size:12.5px">สมัครด้วยบัญชี Google ได้ในขั้นถัดไป</p>`);
   const pv=$('#pv');const upd=()=>pv.innerHTML=card();
   $('#f-name').addEventListener('input',e=>{st.name=e.target.value.trim().toUpperCase();upd()});
   $$('.opts',sheet).forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',g).forEach(x=>x.setAttribute('aria-pressed',x===b));st[g.dataset.k]=b.textContent;upd()}));
   $('#mk').addEventListener('click',()=>{if(!st.name){const i=$('#f-name');i.focus();i.style.borderColor='#D93D3D';i.placeholder='ใส่ชื่อก่อนนะ';return}signup()});
 }
 function signup(){
-  openSheet(`<p class="kicker">ขั้น 2 จาก 3</p><h3>ยืนยันตัวตนเพื่อเก็บการ์ด</h3><p class="s">เลือกวิธีที่สะดวก ไม่ต้องตั้งรหัสผ่าน</p>
-  <button class="btn" style="width:100%;margin-top:18px;background:#06C755;color:#fff" id="s1">เข้าด้วย LINE</button>
-  <button class="btn btn-o" style="width:100%;margin-top:10px" id="s2">เข้าด้วย Google</button>
-  <p class="s" style="font-size:12.5px;margin-top:12px">ในเดโมนี้กดปุ่มไหนก็ได้</p>`);
+  openSheet(`<p class="kicker">ขั้น 2 จาก 3</p><h3>ยืนยันตัวตนเพื่อเก็บการ์ด</h3><p class="s">ใช้บัญชี Google กดครั้งเดียว ไม่ต้องตั้งรหัสผ่าน</p>
+  <button class="btn btn-o" style="width:100%;margin-top:18px" id="s2"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>เข้าด้วย Google</button>`);
   const ok=()=>{st.member=true;st.xp=20;document.body.classList.add('member');$('.me-name').textContent=st.name;unlock();$('#hero-card').outerHTML=card().replace('class="pcard"','class="pcard" id="hero-card"');shareSheet(true)};
-  $('#s1').addEventListener('click',ok);$('#s2').addEventListener('click',ok);
+  $('#s2').addEventListener('click',ok);
 }
 function shareSheet(fresh){
   const link='hooplife.co.th/p/'+encodeURIComponent((st.name||'best').toLowerCase());
